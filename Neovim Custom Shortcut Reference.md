@@ -112,21 +112,18 @@ UltiSnips require `pynvim` to be installed for the selected interpreter.
 | `Space + qR` | Visual | Run the selected Quarto range | Quarto |
 | `Space + mp` | Normal | Toggle rendered Markdown preview | Markdown / Quarto |
 
-## Completion, snippets, and CodeCompanion
+## Completion and snippets
 
-CodeCompanion is the configured AI assistant plugin. The legacy `vim-ai`
-plugin is not installed.
+No AI assistant plugin is configured.
 
 | Shortcut | Mode | Action | Scope |
 |---|---|---|---|
 | `Ctrl + Space` | Insert | Open the completion menu | nvim-cmp |
 | `Enter` | Insert | Confirm the selected completion item | nvim-cmp |
 | `Shift + Tab` | Insert / Select | Select the previous completion item, or jump backward in a snippet | nvim-cmp / LuaSnip |
-| `Ctrl + Space` | Insert | Trigger omni-completion inside CodeCompanion buffers | CodeCompanion |
 | `Tab` | Insert | Expand an UltiSnips snippet | UltiSnips |
 | `Ctrl + n` | Insert / Select | Jump forward through UltiSnips fields | UltiSnips |
 | `Ctrl + p` | Insert / Select | Jump backward through UltiSnips fields | UltiSnips |
-| `gF` | Plugin-specific | Configured key for the CodeCompanion filesystem-monitor extension | CodeCompanion |
 
 ## Overleaf comments
 
@@ -152,6 +149,7 @@ press `gq`. Set `:setlocal textwidth=0` to disable automatic paste reflow.
 | Shortcut | Mode | Action | Scope |
 |---|---|---|---|
 | `se` | Visual | Surround the selection with a VimTeX environment | VimTeX |
+| `Space + lS` | Normal | Run a single-shot compilation (`:VimtexCompileSS`) | TeX / plaintex / latex buffer |
 | `Ctrl + ]` | Normal | Jump to the tag under the cursor | TeX buffer |
 
 ## Configuration notes
@@ -161,4 +159,4 @@ press `gq`. Set `:setlocal textwidth=0` to disable automatic paste reflow.
 - File, text, buffer, recent-file, and symbol searches use the `Space + f…` mappings backed by `fzf-lua`.
 - Completion is context-sensitive in Markdown and Quarto: it is enabled in injected code and while typing reference-like `@` expressions.
 
-**Total: 74 configured shortcuts and trigger keys.**
+**Total: 73 configured shortcuts and trigger keys.**

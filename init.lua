@@ -570,74 +570,6 @@ end
     },
   },
 {
-  "olimorris/codecompanion.nvim",
-  event = "VeryLazy",
-  dependencies = {
-    "nvim-lua/plenary.nvim",
-    "nvim-treesitter/nvim-treesitter",
-    "bassamsdata/fs-monitor.nvim",
-    "kkharji/sqlite.lua",
-  },
-  config = function()
-    require("codecompanion").setup({
-      extensions = {
-        fs_monitor = {
-          enabled = true,
-          opts = {
-            keymap = "gF",
-          },
-        },
-      },
-
-      adapters = {
-        http = {
-          ntnu = function()
-            return require("codecompanion.adapters").extend("openai_compatible", {
-              env = {
-                url = "https://llm.hpc.ntnu.no",
-                api_key = "NTNU_LLM_API_KEY",
-                chat_url = "/v1/chat/completions",
-              },
-              headers = {
-                ["Content-Type"] = "application/json",
-                ["Authorization"] = "Bearer ${api_key}",
-              },
-              schema = {
-                model = {
-                  default = "nvidia/GLM-5.2-NVFP4",
-                },
-                temperature = {
-                  default = 0.2,
-                },
-                max_tokens = {
-                  default = 4096,
-                },
-              },
-            })
-          end,
-        },
-      },
-
-      -- FIXED: Combined everything under the proper 'strategies' schema
-      strategies = {
-        chat = { adapter = "ntnu" },
-        inline = { adapter = "ntnu" },
-        cli = {
-          agent = "codex",
-          agents = {
-            codex = {
-              cmd = "codex",
-              args = {}, 
-              description = "Codex CLI",
-              provider = "terminal",
-            },
-          },
-        },
-      },
-    })
-  end,
-},
-{
   "MagicDuck/grug-far.nvim",
   cmd = "GrugFar",
   config = function()
@@ -873,16 +805,6 @@ end, { desc = "Workspace symbols" })
 -- ============================================================
 -- General settings
 -- ============================================================
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "codecompanion",
-  callback = function()
-    vim.keymap.set("i", "<C-Space>", "<C-x><C-o>", {
-      buffer = true,
-      desc = "Trigger CodeCompanion completion",
-    })
-  end,
-})
-
 vim.o.foldcolumn = "0" -- '0' is not bad
 vim.o.foldlevel = 99   -- Using ufo provider need a large value, feel free to decrease the value
 vim.o.foldlevelstart = 99
@@ -1235,6 +1157,10 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = { "tex", "plaintex", "latex" },
   callback = function()
     vim.bo.textwidth = 80
+    vim.keymap.set("n", "<leader>lS", "<cmd>VimtexCompileSS<CR>", {
+      buffer = true,
+      desc = "VimTeX single-shot compile",
+    })
   end,
 })
 
